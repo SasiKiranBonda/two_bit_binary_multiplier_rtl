@@ -1,0 +1,23 @@
+// Code your design here
+module half_adder(a,b,s,c);
+  input a,b;
+  output s,c;
+  assign s=a^b;
+  assign c=a&b;
+endmodule
+
+
+module two_bit_binary_multiplier(a,b,y);
+  input [1:0]a,b;
+  output [3:0]y;
+  wire p,q,r,cy1,cy2;
+  assign y[0]=a[0]&b[0];
+  assign p=a[0]&b[1];
+  assign q=a[1]&b[0];
+  assign r=a[1]&b[1];
+  half_adder b1(p,q,y[1],cy1);
+  half_adder b2(r,cy1,y[2],cy2);
+  assign y[3]=cy2;
+endmodule
+  
+  

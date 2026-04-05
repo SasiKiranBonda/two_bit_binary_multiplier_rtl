@@ -1,0 +1,22 @@
+// Code your testbench here
+// or browse Examples
+module two_bit_binary_multiplier_tb();
+  reg [1:0]a,b;
+  wire [4:0]y;
+  integer i;
+  two_bit_binary_multiplier dut(a,b,y);
+  initial begin
+    $dumpfile("wave.vcd");
+    $dumpvars(0);
+    $display("b1b0*a1a0 , result"); 
+    for ( i=0;i<4;i=i+1)begin
+      
+      {a[1],a[0]}=i;
+      {b[1],b[0]}=i;
+      #5;
+             $display("%b %b |  %b",{b[1],b[0]},{a[1],a[0]},{y[3],y[2],y[1],y[0]});
+  end
+  end
+
+endmodule
+    
